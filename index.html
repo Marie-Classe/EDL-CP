@@ -149,7 +149,21 @@ body.focus .score { margin-left: 0; }
 body.focus .fkeys { display:block; }
 @media (prefers-reduced-motion: no-preference) { .it { transition: background .15s; } }
 </style>
-<style id="uni2">.top{justify-content:space-between;gap:10px;margin:0 0 14px;padding:12px 0 0}.top h1{flex:none;font-size:24px}.top .seg{margin-left:auto;border:2px solid var(--blue);border-radius:14px}.top .seg button{font-size:20px!important;padding:8px 16px!important;background:var(--panel,#fff);color:var(--blue)}.top .seg button[aria-pressed="true"]{background:var(--blue);color:#fff}</style><style id="uni">.sub{font-size:15px!important}header h1,.top h1{font-size:24px}</style><div class="top">
+<style id="uni2">.top{justify-content:space-between;gap:10px;margin:0 0 14px;padding:12px 0 0}.top h1{flex:none;font-size:24px}.top .seg{margin-left:auto;border:2px solid var(--blue);border-radius:14px}.top .seg button{font-size:20px!important;padding:8px 16px!important;background:var(--panel,#fff);color:var(--blue)}.top .seg button[aria-pressed="true"]{background:var(--blue);color:#fff}</style><style id="uni">.sub{font-size:15px!important}header h1,.top h1{font-size:24px}</style><style id="seyuni">
+body .sey{position:relative;font-family:'Dumont','Brush Script MT',cursive;color:#111;background-color:#fff!important;--F:26px;--h:#9f4fe0;--f:#8aaeea;--s:calc(var(--F)*3.26);--mg:calc(var(--F)*1.1);
+ min-height:0!important;padding:calc(var(--F)*4) 0 calc(var(--F)*2) 0!important;border:0!important;border-radius:8px;overflow:hidden;min-width:0!important;
+ background-image:linear-gradient(to bottom,var(--h) 0,var(--h) 2px,transparent 2px),linear-gradient(to right,var(--h) 0,var(--h) 2px,transparent 2px),repeating-linear-gradient(to bottom,var(--f) 0,var(--f) 1.5px,transparent 1.5px,transparent var(--F))!important;
+ background-size:100% calc(var(--F)*4),calc(var(--F)*4) 100%,100% var(--F)!important;background-position:0 calc(var(--F)*4 - 1px),0 0,0 calc(var(--F) - 1px)!important;box-shadow:0 0 0 1.5px var(--h) inset}
+body .sey::before{content:'';position:absolute;left:var(--mg);top:0;bottom:0;width:3px;background:#e53935;z-index:2;pointer-events:none}
+body .sey .ln{--L:calc(var(--F)*4);height:var(--L);line-height:var(--L);font-size:var(--s);padding:0 calc(var(--F)*.5) 0 calc(var(--mg) + var(--F)*1.25);position:relative;top:calc(var(--L)/2 - var(--s)*.2705);white-space:nowrap;overflow:visible;font-weight:400;color:#111;font-family:inherit;word-spacing:0;text-align:left}
+body .sey .ln .edl{font-family:inherit;font-size:1em;line-height:inherit}
+body .sey .ln b{font-weight:400;color:#111}
+body .sey .ln .pp{font-size:.8em;position:relative;top:-.3em}
+body .sey .ln .eur{font-family:'AccesScript',sans-serif;font-size:.8em}
+.m0w{grid-template-columns:minmax(0,1fr) clamp(360px,44%,720px)!important}
+.m0w>.sey,.m0>.sey{align-self:start}
+.sec0{max-width:min(100%,820px)}
+</style><div class="top">
   <div><h1>Dans mon cahier ! CP – Étude de la langue</h1><div class="sub">Application d’entraînement · tableau en classe ou élève en autonomie</div></div>
   <div class="seg" role="group" aria-label="Utilisation"><button id="mCartes" aria-pressed="false">🃏 Cartes</button><button id="mTab" aria-pressed="false">🖥️ Au tableau</button><button id="mEleve" aria-pressed="true">🧒 Élève</button></div>
   
@@ -318,7 +332,7 @@ function render() {
     const z = c.les;
     h = `<div class="lesson" style="--c:${c.col}"><div class="lt">Leçon ${c.code}</div><div class="lq"><span class="lk">Je retiens</span>${z.r}</div><div class="lxs"><span class="lk">Exemples</span>${z.ex.map(x => `<div class="lxi">${x}</div>`).join('')}</div><div class="ltip">💡 ${z.tip}</div></div>`;
   } else if (lv === 0) {
-    const sey = `<div class="sey"><div class="ln"><span class="edl">EDL</span>${c.code} n° 0</div>` + items.map((it, i) => `<div class="ln">${'abc'[i]}) ${strip(it[2])}</div>`).join('') + '</div>';
+    const sey = `<div class="sey"><div class="ln">EDL${c.code} n° 0</div>` + items.map((it, i) => `<div class="ln">${'abc'[i]}) ${strip(it[2])}</div>`).join('') + '</div>';
     h = `<div class="work" style="--c:${c.col}"><div class="head"><span>Modèle n° 0 : on écrit ensemble, comme dans le cahier</span></div><div class="m0"><div class="left ${shown ? 'show' : ''}">${rows}</div>${sey}<div class="mnote">Le numéro et les lettres a), b), c) se placent comme dans le cahier : ici, sur le lignage Seyès, en écriture cursive.</div></div></div>`;
   } else h = `<div class="work ${shown && !eleve ? 'show' : ''}" style="--c:${c.col}"><div class="head"><span>Exercice ${lv}</span><span>${c.code}</span></div>${rows}</div>`;
   $('#work').innerHTML = h;
@@ -844,4 +858,7 @@ b.onclick=function(){var u=link();function ok(){b.innerHTML=IK;b.style.opacity=1
 document.body.appendChild(b);
 window.__DL={apply:apply,link:link,build:build};
 setTimeout(function(){if(location.hash.length>1)apply();else sync()},50)})();
-</script>
+</script><script>(function(){function fix(l){if(l.__sy)return;l.__sy=1;var h=l.innerHTML;h=h.replace(/×/g,'x').replace(/[−–]/g,'-').replace(/€/g,'<span class="eur">€</span>').replace(/(^|>)([a-h])\)/,'$1$2<span class="pp">)</span>');l.innerHTML=h}
+function fit(e){e.querySelectorAll('.ln').forEach(fix);var W=e.clientWidth;if(!W)return;e.style.setProperty('--F','26px');var m=0;e.querySelectorAll('.ln').forEach(function(l){m=Math.max(m,l.scrollWidth)});if(m>W){var F=Math.max(11,Math.floor(26*W/m*0.98));e.style.setProperty('--F',F+'px')}}
+var t=0;function run(){clearTimeout(t);t=setTimeout(function(){document.querySelectorAll('.sey').forEach(fit)},30)}
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('resize',run);run()})();</script>
